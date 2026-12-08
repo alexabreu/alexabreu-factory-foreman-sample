@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "repo": "alexabreu/alexabreu-factory-foreman-sample",
+  "ops": [
+    {
+      "op": "comment",
+      "issue": 16,
+      "body": "Publish workflow live test: a comment posted as the App through the central workflow."
+    },
+    {
+      "op": "create-artifact",
+      "issue": 16,
+      "name": "Publish live test",
+      "body": "# Live test\n\nCreated as the App by the publish workflow."
+    }
+  ]
+}
