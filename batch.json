@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "repo": "alexabreu/alexabreu-factory-foreman-sample",
+  "ops": [
+    {
+      "op": "edit-artifact",
+      "issue": 16,
+      "artifact": 1,
+      "body": "# Live test\n\nEdited as the App by the publish workflow (version 2)."
+    }
+  ]
+}
