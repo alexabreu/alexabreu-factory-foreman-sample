@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "batch": "5a47b83ce2e2af8cf3f561ab2744926c943b0adc",
+  "actor": "alexabreu",
+  "run": "https://github.com/alexabreu/factory-foreman/actions/runs/48869978294",
+  "results": [
+    {
+      "op": "set-body"
+    }
+  ]
+}
