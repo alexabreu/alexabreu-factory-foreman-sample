@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { add, empty, summary, toggle, visible } from './reading-list'
+import { add, clearRead, empty, summary, toggle, visible } from './reading-list'
 
 describe('reading list', () => {
   it('adds trimmed titles and refuses blanks and duplicates', () => {
@@ -19,5 +19,15 @@ describe('reading list', () => {
 
   it('summarizes what is left to read', () => {
     expect(summary(toggle(add(add(empty(), 'Dune'), 'Emma'), 2))).toBe('1 of 2 unread')
+  })
+
+  it('clears only read titles, and a cleared title can be added again with a new id', () => {
+    let list = add(add(add(empty(), 'Dune'), 'Emma'), 'Ulysses')
+    list = toggle(list, 2)
+    const cleared = clearRead(list)
+    expect(cleared.items.map(item => item.title)).toEqual([ 'Dune', 'Ulysses' ])
+    expect(summary(cleared)).toBe('2 of 2 unread')
+    const again = add(cleared, 'Emma')
+    expect(again.items.at(-1)).toEqual({ id: 4, title: 'Emma', read: false })
   })
 })
