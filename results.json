@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "batch": "23d21150bb27f9c60937d7ba04ee278e0194531f",
+  "actor": "alexabreu",
+  "run": "https://github.com/alexabreu/factory-foreman/actions/runs/48923136912",
+  "results": [
+    {
+      "op": "merge-slice",
+      "merged": "6bd02bc9eb1a2bf5eb9d4b71efc9fbdd1d816eaa"
+    }
+  ]
+}
