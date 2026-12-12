@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "batch": "b7ea875d4f489b42e199483d1c1c84d62f8b8f48",
+  "actor": "alexabreu",
+  "run": "https://github.com/alexabreu/factory-foreman/actions/runs/48923193961",
+  "results": [
+    {
+      "op": "comment",
+      "id": 7643053381,
+      "url": "https://github.com/alexabreu/alexabreu-factory-foreman-sample/pull/21#issuecomment-7643053381"
+    }
+  ]
+}
