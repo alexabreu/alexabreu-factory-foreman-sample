@@ -1,4 +1,4 @@
-import { add, empty, type Filter, summary, toggle, visible } from './reading-list'
+import { add, clearRead, empty, type Filter, summary, toggle, visible } from './reading-list'
 
 let list = empty()
 let filter: Filter = 'all'
@@ -17,6 +17,7 @@ app.innerHTML = `
     <option value="unread">Unread</option>
     <option value="read">Read</option>
   </select>
+  <button type="button" data-testid="clear-read-titles">Clear read</button>
   <p data-testid="summary" aria-live="polite"></p>
   <ul data-testid="items"></ul>
 `
@@ -24,6 +25,7 @@ app.innerHTML = `
 const input = app.querySelector<HTMLInputElement>('[data-testid="new-title"]')!
 const items = app.querySelector<HTMLUListElement>('[data-testid="items"]')!
 const status = app.querySelector<HTMLParagraphElement>('[data-testid="summary"]')!
+const clear = app.querySelector<HTMLButtonElement>('[data-testid="clear-read-titles"]')!
 
 function render() {
   items.replaceChildren(...visible(list, filter).map(item => {
@@ -53,7 +55,15 @@ function render() {
     return row
   }))
   status.textContent = summary(list)
+  clear.disabled = !list.items.some(item => item.read)
 }
+
+clear.addEventListener('click', () => {
+  list = clearRead(list)
+  render()
+  // The button is disabled now, so keyboard focus moves to adding a title.
+  input.focus()
+})
 
 app.querySelector('form')!.addEventListener('submit', event => {
   event.preventDefault()
